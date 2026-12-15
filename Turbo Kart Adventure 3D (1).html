@@ -1,0 +1,825 @@
+<!-- ... existing code ... -->
+            <!-- Center Selection Summary Pills -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 w-full max-w-3xl z-20 my-2">
+                <button onclick="openModal('modal-mode')" class="card-glass hover:border-amber-400 transition rounded-2xl p-2.5 text-left group">
+                    <div class="text-[10px] uppercase tracking-wider text-amber-300 font-extrabold">Game Mode</div>
+                    <div id="summary-mode" class="text-white font-arcade text-sm sm:text-base truncate group-hover:text-amber-200">Single Race</div>
+                </button>
+                <button onclick="openModal('modal-char')" class="card-glass hover:border-pink-400 transition rounded-2xl p-2.5 text-left group">
+                    <div class="text-[10px] uppercase tracking-wider text-pink-300 font-extrabold">Racer</div>
+                    <div id="summary-char" class="text-white font-arcade text-sm sm:text-base truncate group-hover:text-pink-200">Blaze Fox</div>
+                </button>
+                <button onclick="openModal('modal-kart')" class="card-glass hover:border-sky-400 transition rounded-2xl p-2.5 text-left group">
+                    <div class="text-[10px] uppercase tracking-wider text-sky-300 font-extrabold">Kart Body</div>
+                    <div id="summary-kart" class="text-white font-arcade text-sm sm:text-base truncate group-hover:text-sky-200">Turbo Roadster</div>
+                </button>
+                <button onclick="openModal('modal-track')" class="card-glass hover:border-emerald-400 transition rounded-2xl p-2.5 text-left group">
+                    <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-extrabold">Circuit</div>
+                    <div id="summary-track" class="text-white font-arcade text-sm sm:text-base truncate group-hover:text-emerald-200">Sunbeam Meadow</div>
+                </button>
+            </div>
+
+            <!-- Primary Menu Buttons -->
+            <div class="flex flex-col items-center gap-3 w-full max-w-md z-20 mb-2">
+                <button id="btn-play-game" class="btn-arcade w-full py-3.5 sm:py-4 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white text-xl sm:text-2xl text-stroke-sm tracking-wider">
+                    🏁 PLAY GAME
+                </button>
+                <button onclick="openModal('modal-student')" class="btn-arcade w-full py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-sm sm:text-base text-stroke-sm tracking-wide">
+                    🎓 MOD PERTANDINGAN PELAJAR (1v1 & KUIZ)
+                </button>
+                <div class="grid grid-cols-2 gap-2.5 w-full">
+                    <button onclick="openModal('modal-char')" class="btn-arcade py-2.5 rounded-xl bg-gradient-to-b from-pink-400 to-rose-600 text-white text-xs sm:text-sm text-stroke-sm">
+                        🦊 Character
+                    </button>
+                    <button onclick="openModal('modal-kart')" class="btn-arcade py-2.5 rounded-xl bg-gradient-to-b from-sky-400 to-blue-600 text-white text-xs sm:text-sm text-stroke-sm">
+                        🏎️ Choose Kart
+                    </button>
+                    <button onclick="openModal('modal-track')" class="btn-arcade py-2.5 rounded-xl bg-gradient-to-b from-amber-400 to-orange-600 text-white text-xs sm:text-sm text-stroke-sm">
+                        🗺️ Select Track
+                    </button>
+                    <button onclick="openModal('modal-help')" class="btn-arcade py-2.5 rounded-xl bg-gradient-to-b from-violet-400 to-purple-600 text-white text-xs sm:text-sm text-stroke-sm">
+                        ❓ How to Play
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== STUDENT TOURNAMENT & 2P MODAL ==================== -->
+        <div id="modal-student" class="interactive hidden absolute inset-0 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 z-40">
+            <div class="card-glass rounded-3xl w-full max-w-2xl p-5 sm:p-6 text-white max-h-[92vh] overflow-y-auto space-y-4">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl sm:text-3xl text-amber-300 text-stroke-sm">🎓 PERTANDINGAN PELAJAR</h2>
+                    <button onclick="closeModals()" class="btn-arcade bg-rose-500 px-3 py-1 rounded-xl text-sm">✕</button>
+                </div>
+
+                <!-- 1v1 Split-Screen Toggle -->
+                <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="font-arcade text-sky-300 text-base">⚔️ MOD 2 PEMAIN (SPLIT-SCREEN 1v1)</div>
+                        <p class="text-xs text-slate-300">Dua pelajar berlumba serentak pada satu skrin kelas!</p>
+                    </div>
+                    <button id="btn-toggle-2p" onclick="toggleTwoPlayerMode()" class="btn-arcade px-4 py-2 rounded-xl bg-slate-700 text-xs sm:text-sm whitespace-nowrap">
+                        OFF (1 PEMAIN)
+                    </button>
+                </div>
+
+                <!-- Student Names & Characters -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-sky-950/60 border-2 border-sky-400/50 rounded-2xl p-3 space-y-2">
+                        <div class="text-xs font-black uppercase text-sky-300">PELAJAR 1 (WASD + SPACE)</div>
+                        <input id="input-p1-name" type="text" value="Pelajar 1" maxlength="16" placeholder="Nama Pelajar 1"
+                            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/25 text-white font-bold text-sm focus:outline-none focus:border-sky-400">
+                        <div class="text-[11px] text-slate-300">Kawalan: <b>W/A/S/D</b> pandu • <b>Space</b> drift • <b>E</b> item</div>
+                    </div>
+
+                    <div id="p2-setup-box" class="bg-pink-950/60 border-2 border-pink-400/50 rounded-2xl p-3 space-y-2 opacity-60">
+                        <div class="text-xs font-black uppercase text-pink-300">PELAJAR 2 (ARROW KEYS)</div>
+                        <input id="input-p2-name" type="text" value="Pelajar 2" maxlength="16" placeholder="Nama Pelajar 2"
+                            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/25 text-white font-bold text-sm focus:outline-none focus:border-pink-400">
+                        <div class="text-[11px] text-slate-300">Kawalan: <b>Anak Panah</b> pandu • <b>Shift</b> drift • <b>Enter</b> item</div>
+                    </div>
+                </div>
+
+                <!-- Quiz Mystery Box Toggle -->
+                <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="font-arcade text-emerald-300 text-base">🧠 KUIZ MYSTERY BOX (EDUKASI)</div>
+                        <p class="text-xs text-slate-300">Jawab soalan pantas (Matematik/Sains/Am) bila langgar kotak untuk dapat Super Turbo!</p>
+                    </div>
+                    <button id="btn-toggle-quiz" onclick="toggleQuizMode()" class="btn-arcade px-4 py-2 rounded-xl bg-emerald-500 text-xs sm:text-sm whitespace-nowrap">
+                        AKTIF (ON)
+                    </button>
+                </div>
+
+                <!-- Class Leaderboard -->
+                <div class="bg-slate-900/80 rounded-2xl p-3.5 border border-amber-400/30">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-arcade text-amber-300 text-sm">🏆 PAPAN MARKAH KELAS (SESSION)</span>
+                        <button onclick="resetClassLeaderboard()" class="text-[11px] text-rose-400 hover:underline font-bold">Reset Markah</button>
+                    </div>
+                    <div id="class-leaderboard-list" class="space-y-1 text-xs max-h-32 overflow-y-auto text-slate-300">
+                        Belum ada rekod perlumbaan. Mulakan perlawanan!
+                    </div>
+                </div>
+
+                <div class="flex gap-2.5 justify-end pt-1">
+                    <button onclick="closeModals()" class="btn-arcade bg-slate-700 px-5 py-2.5 rounded-xl text-sm">TUTUP</button>
+                    <button onclick="saveStudentSettingsAndPlay()" class="btn-arcade bg-gradient-to-r from-emerald-400 to-teal-600 px-6 py-2.5 rounded-xl text-sm sm:text-base">
+                        🏁 MULA PERTANDINGAN!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MYSTERY BOX QUIZ POPUP ==================== -->
+        <div id="quiz-overlay" class="interactive hidden absolute inset-0 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="card-glass rounded-3xl p-5 sm:p-6 w-full max-w-md text-white text-center border-4 border-amber-400 animate-pop">
+                <div id="quiz-player-badge" class="inline-block bg-sky-500 text-white font-black text-xs px-3 py-1 rounded-full uppercase mb-2">
+                    GILIRAN PELAJAR 1
+                </div>
+                <div class="text-xs font-extrabold text-amber-300 uppercase tracking-wider">🎁 CABARAN MYSTERY BOX!</div>
+                <h3 id="quiz-question" class="font-arcade text-xl sm:text-2xl text-white my-3 leading-snug">
+                    12 × 8 = ?
+                </h3>
+                <div id="quiz-options" class="grid grid-cols-2 gap-2.5 mt-3"></div>
+                <div class="text-[11px] text-slate-300 mt-3">Jawab betul = <span class="text-emerald-400 font-bold">SUPER TURBO 🚀</span> | Salah = <span class="text-rose-400 font-bold">Spin-out!</span></div>
+            </div>
+        </div>
+<!-- ... existing code ... -->
+                    <div class="bg-white/10 rounded-2xl p-3 border border-white/15">
+                        <div class="font-arcade text-amber-300 mb-1">🎮 CONTROLS (1P & 2P SPLIT-SCREEN)</div>
+                        <p><strong class="text-sky-300">Pelajar 1:</strong> <b>W A S D</b> pandu • <b>SPACE</b> drift • <b>E</b> guna item</p>
+                        <p><strong class="text-pink-300">Pelajar 2 (1v1):</strong> <b>Arrow Keys</b> pandu • <b>SHIFT</b> drift • <b>ENTER</b> guna item</p>
+                    </div>
+<!-- ... existing code ... -->
+        <!-- ==================== IN-RACE HUD ==================== -->
+        <div id="race-hud" class="hidden absolute inset-0 flex flex-col justify-between p-3 sm:p-5 pointer-events-none">
+            <!-- Split-Screen Center Divider & P2 HUD Banner -->
+            <div id="split-divider" class="hidden absolute inset-y-0 left-1/2 w-1 bg-white/80 shadow-[0_0_12px_#000] z-10"></div>
+            <div id="p2-hud-bar" class="hidden absolute top-16 right-3 sm:right-5 bg-pink-950/85 border-2 border-pink-400 rounded-2xl px-3 py-1.5 text-white shadow-xl z-20 text-right">
+                <div id="hud-p2-name" class="text-[10px] font-black uppercase text-pink-300">PELAJAR 2</div>
+                <div class="flex items-center justify-end gap-3">
+                    <span id="hud-p2-pos" class="font-arcade text-xl text-white">2nd</span>
+                    <span id="hud-p2-lap" class="font-arcade text-sm text-sky-300">LAP 1/3</span>
+                    <span id="hud-p2-item" class="text-xl">❔</span>
+                </div>
+            </div>
+<!-- ... existing code ... -->
+        const GAME_MODES = [
+            { id: 'single', name: 'Single Race', desc: '3 Laps vs AI' },
+            { id: 'timetrial', name: 'Time Trial', desc: 'Solo Best Time' },
+            { id: 'championship', name: 'Championship', desc: '3-Track Cup' }
+        ];
+
+        const QUIZ_BANK = [
+            { q: '12 × 8 = ?', opts: ['84', '96', '108', '88'], ans: 1 },
+            { q: 'Planet manakah paling hampir dengan Matahari?', opts: ['Zuhrah', 'Utarid', 'Marikh', 'Bumi'], ans: 1 },
+            { q: 'Apakah ibu negara Malaysia?', opts: ['Putrajaya', 'Kuala Lumpur', 'Johor Bahru', 'Ipoh'], ans: 1 },
+            { q: '144 ÷ 12 = ?', opts: ['11', '12', '13', '14'], ans: 1 },
+            { q: 'Gas apakah diperlukan tumbuhan untuk fotosintesis?', opts: ['Oksigen', 'Karbon Dioksida', 'Nitrogen', 'Helium'], ans: 1 },
+            { q: 'Berapakah bilangan negeri di Malaysia?', opts: ['11', '12', '13', '14'], ans: 2 },
+            { q: '25% daripada 200 ialah...', opts: ['25', '40', '50', '75'], ans: 2 },
+            { q: 'Organ manakah mengepam darah ke seluruh badan?', opts: ['Paru-paru', 'Jantung', 'Hati', 'Ginjal'], ans: 1 },
+            { q: '7 × 9 + 7 = ?', opts: ['63', '70', '72', '56'], ans: 1 },
+            { q: 'Air mendidih pada suhu berapa darjah Celsius?', opts: ['50°C', '80°C', '100°C', '120°C'], ans: 2 }
+        ];
+<!-- ... existing code ... -->
+        const state = {
+            screen: 'MENU', // MENU, COUNTDOWN, RACING, PAUSED, QUIZ, RESULTS
+            selectedChar: CHARACTERS[0],
+            selectedKart: KARTS[0],
+            selectedTrackIndex: 0,
+            gameMode: 'single', // single, timetrial, championship
+            twoPlayerMode: false,
+            quizMode: true,
+            p1Name: 'Pelajar 1',
+            p2Name: 'Pelajar 2',
+            classLeaderboard: {},
+            activeQuizRacer: null,
+            champRound: 0,
+            champScores: {},
+            totalLaps: 3,
+            raceTime: 0,
+            countdownTimer: 0,
+            lastCountdownInt: 4,
+            racers: [],
+            trackData: null,
+            itemBoxes: [],
+            coins: [],
+            obstacles: [],
+            particles: [],
+            keys: { up: false, down: false, left: false, right: false, drift: false, item: false },
+            keysP2: { up: false, down: false, left: false, right: false, drift: false, item: false }
+        };
+<!-- ... existing code ... -->
+        const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.5, 900);
+        const cameraP2 = new THREE.PerspectiveCamera(62, (window.innerWidth / 2) / window.innerHeight, 0.5, 900);
+<!-- ... existing code ... -->
+            // Build AI pool excluding player character(s)
+            const p2Char = CHARACTERS[(CHARACTERS.findIndex(c => c.id === state.selectedChar.id) + 1) % CHARACTERS.length];
+            const aiPool = CHARACTERS.filter(c => c.id !== state.selectedChar.id && (!state.twoPlayerMode || c.id !== p2Char.id));
+
+            for (let i = 0; i < totalParticipants; i++) {
+                const isPlayer1 = (i === 0);
+                const isPlayer2 = (state.twoPlayerMode && i === 1);
+                const isHuman = isPlayer1 || isPlayer2;
+                const charObj = isPlayer1 ? state.selectedChar : (isPlayer2 ? p2Char : aiPool[(i - (state.twoPlayerMode ? 2 : 1)) % aiPool.length]);
+                const kartObj = isPlayer1 ? state.selectedKart : KARTS[i % KARTS.length];
+
+                const meshData = createKartMesh(charObj, kartObj);
+                racersGroup.add(meshData.root);
+
+                // Grid starting stagger behind finish line
+                const startT = (1 - (i + 1) * 0.011 + 1) % 1;
+                const sampleIdx = Math.floor(startT * samples.length) % samples.length;
+                const s = samples[sampleIdx];
+                const lateral = (i % 2 === 0 ? -3.4 : 3.4);
+
+                const pos = s.pt.clone().addScaledVector(s.right, lateral);
+                const heading = Math.atan2(-s.tangent.x, -s.tangent.z);
+
+                meshData.root.position.copy(pos);
+                meshData.root.rotation.y = heading;
+
+                const baseMaxSpeed = 52 + (charObj.speedBonus * 45) + (kartObj.stats.speed * 1.4);
+                const aiSkill = 0.87 + (i * 0.026); // Varied AI competitiveness
+
+                const displayName = isPlayer1
+                    ? `${state.p1Name}`
+                    : (isPlayer2 ? `${state.p2Name}` : charObj.name);
+
+                state.racers.push({
+                    id: isPlayer2 ? 'player2' : charObj.id,
+                    name: displayName,
+                    isPlayer: isPlayer1,
+                    isPlayer2,
+                    isHuman,
+                    charObj,
+                    kartObj,
+                    meshData,
+                    pos,
+                    heading,
+                    speed: 0,
+                    baseMaxSpeed,
+                    accelRate: 30 + (charObj.accelBonus * 40) + (kartObj.stats.accel * 1.5),
+                    turnRate: 2.1 + (charObj.handleBonus * 2.5) + (kartObj.stats.drift * 0.12),
+                    isDrifting: false,
+                    driftDir: 0,
+                    driftCharge: 0,
+                    boostTimer: 0,
+                    shieldTimer: 0,
+                    spinoutTimer: 0,
+                    coins: 0,
+                    heldItem: null,
+                    lap: 1,
+                    splineT: startT,
+                    lastSplineT: startT,
+                    totalProgress: -((i + 1) * 0.011), // Starts slightly negative before crossing line
+                    finished: false,
+                    finishTime: 0,
+                    rank: i + 1,
+                    aiSkill,
+                    aiLaneOffset: lateral,
+                    aiLaneTimer: 1 + Math.random() * 2
+                });
+            }
+        }
+<!-- ... existing code ... -->
+                // Determine Controls (Player 1, Player 2, or AI)
+                let throttle = 0;
+                let steer = 0;
+                let wantDrift = false;
+
+                if (r.isHuman && !r.finished) {
+                    const kMap = r.isPlayer ? state.keys : state.keysP2;
+                    if (kMap.up) throttle += 1;
+                    if (kMap.down) throttle -= 0.7;
+                    if (kMap.left) steer += 1;
+                    if (kMap.right) steer -= 1;
+                    wantDrift = kMap.drift;
+                } else {
+                    // Intelligent AI Navigation (also drives human karts smoothly after crossing finish line)
+<!-- ... existing code ... -->
+                // Top speed calculation (Coins + Boost + AI rubberband)
+                const coinBonus = Math.min(r.coins, 10) * 0.55;
+                const boostMult = r.boostTimer > 0 ? 1.38 : 1.0;
+                const modeMult = r.isHuman ? 1.0 : r.aiSkill;
+                const effectiveMaxSpeed = (r.baseMaxSpeed + coinBonus) * boostMult * modeMult;
+<!-- ... existing code ... -->
+                        // Release Mini-Turbo if charged!
+                        if (r.driftCharge > 0.75) {
+                            r.boostTimer = Math.max(r.boostTimer, r.driftCharge > 1.4 ? 1.4 : 0.85);
+                            if (r.isHuman) sfx.playBoost();
+                        }
+                        r.isDrifting = false;
+                        r.driftCharge = 0;
+                    }
+<!-- ... existing code ... -->
+                // Update Lap & Race Progress
+                const newT = closest.t;
+                let deltaT = newT - r.lastSplineT;
+                if (deltaT < -0.5) {
+                    // Crossed Finish Line Forward!
+                    deltaT += 1;
+                    r.lap++;
+                    if (r.isHuman && !r.finished) {
+                        if (r.lap <= state.totalLaps) {
+                            sfx.playLap();
+                            showBanner(r.lap === state.totalLaps ? `${r.name}: FINAL LAP!` : `${r.name}: LAP ${r.lap}/${state.totalLaps}`);
+                        }
+                    }
+                    if (r.lap > state.totalLaps && !r.finished) {
+                        r.finished = true;
+                        r.finishTime = state.raceTime;
+                        const allHumansDone = state.racers.filter(x => x.isHuman).every(x => x.finished);
+                        if (r.isHuman) {
+                            sfx.playLap();
+                            if (allHumansDone) {
+                                setTimeout(finishRaceScreen, 1100);
+                            } else {
+                                showBanner(`🏁 ${r.name} TAMAT!`);
+                            }
+                        }
+                    }
+                } else if (deltaT > 0.5) {
+                    // Crossed Finish Line Backward
+                    deltaT -= 1;
+                    r.lap--;
+                }
+<!-- ... existing code ... -->
+                        const push = diff.normalize().multiplyScalar((minDist - dist) * 0.5);
+                        a.pos.add(push);
+                        b.pos.sub(push);
+                        if (a.isHuman || b.isHuman) sfx.playBump();
+                    }
+                }
+            }
+<!-- ... existing code ... -->
+                state.racers.forEach(r => {
+                    if (box.active && r.pos.distanceTo(box.pos) < 2.7) {
+                        box.active = false;
+                        box.mesh.visible = false;
+                        box.respawnTimer = 4.5;
+                        if (r.isHuman && state.quizMode) {
+                            sfx.playBox();
+                            triggerQuizChallenge(r);
+                        } else if (!r.heldItem) {
+                            r.heldItem = POWERUPS[Math.floor(Math.random() * POWERUPS.length)];
+                            if (r.isHuman) {
+                                sfx.playBox();
+                                updateItemHUD();
+                            }
+                        }
+                    }
+                });
+            });
+<!-- ... existing code ... -->
+                        c.active = false;
+                        c.mesh.visible = false;
+                        c.respawnTimer = 6.0;
+                        r.coins = Math.min(10, r.coins + 1);
+                        if (r.isHuman) sfx.playCoin();
+                    }
+                });
+            });
+
+            // Check Obstacles
+            state.obstacles.forEach(obs => {
+                state.racers.forEach(r => {
+                    if (r.spinoutTimer <= 0 && r.pos.distanceTo(obs.pos) < obs.radius + 1.1) {
+                        if (r.shieldTimer > 0) {
+                            // Star shield smashes right through!
+                            spawnParticle(obs.pos, 0x38bdf8, 1.5);
+                        } else {
+                            r.spinoutTimer = 0.85;
+                            r.speed *= 0.35;
+                            if (r.isHuman) sfx.playBump();
+                        }
+                    }
+                });
+            });
+        }
+
+        function triggerQuizChallenge(racer) {
+            state.screen = 'QUIZ';
+            state.activeQuizRacer = racer;
+            sfx.stopEngine();
+
+            const item = QUIZ_BANK[Math.floor(Math.random() * QUIZ_BANK.length)];
+            const badge = document.getElementById('quiz-player-badge');
+            badge.textContent = `GILIRAN ${racer.name.toUpperCase()}`;
+            badge.className = `inline-block text-white font-black text-xs px-3 py-1 rounded-full uppercase mb-2 ${racer.isPlayer ? 'bg-sky-500' : 'bg-pink-500'}`;
+
+            document.getElementById('quiz-question').textContent = item.q;
+            document.getElementById('quiz-options').innerHTML = item.opts.map((opt, idx) => `
+                <button onclick="submitQuizAnswer(${idx === item.ans})" class="btn-arcade py-3 px-3 rounded-2xl bg-slate-800 hover:bg-indigo-600 text-white text-sm sm:text-base">
+                    ${opt}
+                </button>
+            `).join('');
+
+            document.getElementById('quiz-overlay').classList.remove('hidden');
+        }
+
+        window.submitQuizAnswer = (isCorrect) => {
+            const r = state.activeQuizRacer;
+            document.getElementById('quiz-overlay').classList.add('hidden');
+            state.screen = 'RACING';
+            sfx.startEngine();
+
+            if (!r) return;
+            if (isCorrect) {
+                r.boostTimer = 2.6;
+                r.shieldTimer = 4.0;
+                r.coins = Math.min(10, r.coins + 2);
+                sfx.playBoost();
+                showBanner(`✅ BETUL! ${r.name} SUPER TURBO!`);
+            } else {
+                r.spinoutTimer = 0.85;
+                r.speed *= 0.4;
+                sfx.playBump();
+                showBanner(`❌ KURANG TEPAT!`);
+            }
+            state.activeQuizRacer = null;
+        };
+
+        function activateItem(racer) {
+            if (!racer.heldItem) return;
+            const item = racer.heldItem;
+            racer.heldItem = null;
+
+            if (item.id === 'boost') {
+                racer.boostTimer = 2.4;
+            } else if (item.id === 'shield') {
+                racer.shieldTimer = 5.5;
+                racer.boostTimer = 1.4;
+            } else if (item.id === 'magnet') {
+                racer.boostTimer = 1.9;
+                racer.coins = Math.min(10, racer.coins + 3);
+            }
+
+            if (racer.isHuman) {
+                sfx.playBoost();
+                updateItemHUD();
+            }
+        }
+
+        function triggerPlayerItem(playerNum = 1) {
+            const racer = state.racers.find(r => playerNum === 1 ? r.isPlayer : r.isPlayer2);
+            if (racer && state.screen === 'RACING') {
+                activateItem(racer);
+            }
+        }
+
+        // =========================================================================
+        // 12. CAMERA CONTROLLER (Dynamic Chase Cam, 2P Split-Screen & Menu Orbit)
+        // =========================================================================
+        let menuAngle = 0;
+        function updateSingleChaseCamera(cam, racer, dt) {
+            if (!racer) return;
+            const backDir = new THREE.Vector3(Math.sin(racer.heading), 0, Math.cos(racer.heading));
+            const speedZoom = (racer.speed / racer.baseMaxSpeed) * 2.2;
+            const desiredPos = racer.pos.clone()
+                .addScaledVector(backDir, 9.5 + speedZoom)
+                .add(new THREE.Vector3(0, 4.4, 0));
+
+            cam.position.lerp(desiredPos, Math.min(1, dt * 11));
+
+            const lookTarget = racer.pos.clone()
+                .addScaledVector(backDir, -8)
+                .add(new THREE.Vector3(0, 1.8, 0));
+            cam.lookAt(lookTarget);
+
+            const targetFov = racer.boostTimer > 0 ? 74 : 62;
+            cam.fov = THREE.MathUtils.lerp(cam.fov, targetFov, dt * 8);
+            cam.updateProjectionMatrix();
+        }
+
+        function updateCamera(dt) {
+            if (state.screen === 'MENU') {
+                menuAngle += dt * 0.22;
+                const center = state.trackData ? state.trackData.samples[0].pt : new THREE.Vector3();
+                camera.position.set(
+                    center.x + Math.cos(menuAngle) * 34,
+                    center.y + 15,
+                    center.z + Math.sin(menuAngle) * 34
+                );
+                camera.lookAt(center.x, center.y + 2, center.z);
+                return;
+            }
+
+            const p1 = state.racers.find(r => r.isPlayer);
+            updateSingleChaseCamera(camera, p1, dt);
+
+            if (state.twoPlayerMode) {
+                const p2 = state.racers.find(r => r.isPlayer2);
+                updateSingleChaseCamera(cameraP2, p2, dt);
+            }
+        }
+<!-- ... existing code ... -->
+            // Draw Racers
+            state.racers.forEach(r => {
+                const [rx, rz] = toMap(r.pos.x, r.pos.z);
+                mmCtx.beginPath();
+                mmCtx.arc(rx, rz, r.isHuman ? 5.5 : 3.8, 0, Math.PI * 2);
+                mmCtx.fillStyle = r.isPlayer ? '#facc15' : (r.isPlayer2 ? '#f472b6' : `#${r.charObj.color.toString(16).padStart(6, '0')}`);
+                mmCtx.fill();
+                mmCtx.lineWidth = 1.5;
+                mmCtx.strokeStyle = '#000';
+                mmCtx.stroke();
+            });
+        }
+<!-- ... existing code ... -->
+            const driftMeter = document.getElementById('hud-drift-meter');
+            if (player.isDrifting) {
+                driftMeter.classList.remove('hidden');
+                document.getElementById('hud-drift-text').textContent =
+                    player.driftCharge > 1.3 ? '🔥 SUPER MINI-TURBO READY!' :
+                    player.driftCharge > 0.75 ? '⚡ MINI-TURBO READY!' : 'DRIFTING...';
+            } else {
+                driftMeter.classList.add('hidden');
+            }
+
+            // Update P2 HUD if 2-Player Split-Screen is active
+            const p2 = state.racers.find(r => r.isPlayer2);
+            if (state.twoPlayerMode && p2) {
+                document.getElementById('hud-p2-name').textContent = p2.name;
+                document.getElementById('hud-p2-pos').textContent = formatOrdinal(p2.rank);
+                document.getElementById('hud-p2-lap').textContent = `LAP ${Math.min(p2.lap, state.totalLaps)}/${state.totalLaps}`;
+                document.getElementById('hud-p2-item').textContent = p2.heldItem ? p2.heldItem.icon : '❔';
+            }
+
+            sfx.updateEngine(Math.abs(player.speed) / player.baseMaxSpeed, player.isDrifting);
+            drawMinimap();
+        }
+<!-- ... existing code ... -->
+            document.getElementById('main-menu').classList.add('hidden');
+            document.getElementById('results-overlay').classList.add('hidden');
+            document.getElementById('pause-overlay').classList.add('hidden');
+            document.getElementById('quiz-overlay').classList.add('hidden');
+            document.getElementById('race-hud').classList.remove('hidden');
+
+            document.getElementById('split-divider').classList.toggle('hidden', !state.twoPlayerMode);
+            document.getElementById('p2-hud-bar').classList.toggle('hidden', !state.twoPlayerMode);
+            updateRendererViewport();
+
+            const track = TRACKS[state.selectedTrackIndex];
+<!-- ... existing code ... -->
+            const sorted = [...state.racers].sort((a, b) => a.rank - b.rank);
+            const player = sorted.find(r => r.isPlayer);
+            const pointsTable = [15, 12, 10, 8, 6, 4];
+
+            // Record Student Points into Classroom Leaderboard
+            sorted.forEach((r, idx) => {
+                if (r.isHuman) {
+                    const pts = pointsTable[idx] || 4;
+                    state.classLeaderboard[r.name] = (state.classLeaderboard[r.name] || 0) + pts;
+                }
+            });
+
+            // Award Championship Points
+            if (state.gameMode === 'championship') {
+                sorted.forEach((r, idx) => {
+                    const pts = pointsTable[idx] || 2;
+                    state.champScores[r.name] = (state.champScores[r.name] || 0) + pts;
+                });
+            }
+
+            const titleEl = document.getElementById('results-title');
+            const subEl = document.getElementById('results-subtitle');
+            const tableEl = document.getElementById('results-table');
+            const nextBtn = document.getElementById('btn-next-race');
+
+            if (state.gameMode === 'timetrial') {
+                subEl.textContent = `${TRACKS[state.selectedTrackIndex].name} • TIME TRIAL`;
+                titleEl.textContent = `⏱️ ${formatTime(player.finishTime)}`;
+            } else {
+                const winner = sorted[0];
+                subEl.textContent = state.gameMode === 'championship'
+                    ? `CHAMPIONSHIP ROUND ${state.champRound + 1} OF ${TRACKS.length}`
+                    : TRACKS[state.selectedTrackIndex].name;
+                titleEl.textContent = `🏆 JUARA: ${winner.name.toUpperCase()}!`;
+            }
+
+            tableEl.innerHTML = sorted.map((r, idx) => {
+                const tStr = r.finished ? formatTime(r.finishTime) : formatTime(state.raceTime + (idx + 1) * 1.4);
+                const champPtStr = state.gameMode === 'championship'
+                    ? `<span class="text-amber-300 font-black ml-2">${state.champScores[r.name]} PTS</span>`
+                    : (r.isHuman ? `<span class="text-emerald-300 font-black ml-2">+${pointsTable[idx] || 4} MATA</span>` : '');
+                return `
+                    <div class="flex justify-between items-center px-3 py-2 rounded-xl ${r.isHuman ? 'bg-amber-400/25 border border-amber-300' : 'bg-white/5'}">
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-arcade text-base w-8 text-amber-300">${formatOrdinal(idx + 1)}</span>
+                            <span class="font-extrabold text-sm">${r.name}</span>
+                        </div>
+                        <div class="font-mono text-xs sm:text-sm text-sky-200">
+                            ${tStr} ${champPtStr}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+<!-- ... existing code ... -->
+        function updateMenuSummaries() {
+            const modeObj = GAME_MODES.find(m => m.id === state.gameMode);
+            document.getElementById('summary-mode').textContent = state.twoPlayerMode ? '2P Split-Screen' : modeObj.name;
+            document.getElementById('summary-char').textContent = state.selectedChar.name;
+            document.getElementById('summary-kart').textContent = state.selectedKart.name;
+            document.getElementById('summary-track').textContent = TRACKS[state.selectedTrackIndex].name;
+            document.getElementById('champ-badge').textContent =
+                state.twoPlayerMode
+                    ? `1v1: ${state.p1Name} vs ${state.p2Name}`
+                    : (state.gameMode === 'championship' ? '3-TRACK GRAND PRIX CUP' : `${modeObj.name.toUpperCase()} READY`);
+        }
+
+        window.toggleTwoPlayerMode = () => {
+            state.twoPlayerMode = !state.twoPlayerMode;
+            const btn = document.getElementById('btn-toggle-2p');
+            const p2Box = document.getElementById('p2-setup-box');
+            if (state.twoPlayerMode) {
+                btn.textContent = 'ON (2 PEMAIN 1v1)';
+                btn.classList.remove('bg-slate-700');
+                btn.classList.add('bg-pink-600');
+                p2Box.classList.remove('opacity-60');
+            } else {
+                btn.textContent = 'OFF (1 PEMAIN)';
+                btn.classList.remove('bg-pink-600');
+                btn.classList.add('bg-slate-700');
+                p2Box.classList.add('opacity-60');
+            }
+            updateMenuSummaries();
+        };
+
+        window.toggleQuizMode = () => {
+            state.quizMode = !state.quizMode;
+            const btn = document.getElementById('btn-toggle-quiz');
+            btn.textContent = state.quizMode ? 'AKTIF (ON)' : 'TIDAK AKTIF (OFF)';
+            btn.className = `btn-arcade px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap ${state.quizMode ? 'bg-emerald-500' : 'bg-slate-700'}`;
+        };
+
+        window.renderClassLeaderboard = () => {
+            const listEl = document.getElementById('class-leaderboard-list');
+            const entries = Object.entries(state.classLeaderboard).sort((a, b) => b[1] - a[1]);
+            if (entries.length === 0) {
+                listEl.innerHTML = 'Belum ada rekod perlumbaan. Mulakan perlawanan!';
+                return;
+            }
+            listEl.innerHTML = entries.map(([name, pts], idx) => `
+                <div class="flex justify-between items-center bg-white/5 px-3 py-1.5 rounded-lg">
+                    <span class="font-bold text-white">${idx + 1}. ${name}</span>
+                    <span class="font-arcade text-amber-300">${pts} MATA</span>
+                </div>
+            `).join('');
+        };
+
+        window.resetClassLeaderboard = () => {
+            state.classLeaderboard = {};
+            renderClassLeaderboard();
+        };
+
+        window.saveStudentSettingsAndPlay = () => {
+            const p1Val = document.getElementById('input-p1-name').value.trim();
+            const p2Val = document.getElementById('input-p2-name').value.trim();
+            if (p1Val) state.p1Name = p1Val;
+            if (p2Val) state.p2Name = p2Val;
+            if (state.twoPlayerMode && state.gameMode === 'timetrial') {
+                state.gameMode = 'single';
+            }
+            updateMenuSummaries();
+            startRace();
+        };
+<!-- ... existing code ... -->
+        window.openModal = (id) => {
+            closeModals();
+            if (id === 'modal-mode') id = 'modal-track';
+            if (id === 'modal-student') renderClassLeaderboard();
+            renderSelectionUI();
+            document.getElementById(id).classList.remove('hidden');
+        };
+        window.closeModals = () => {
+            ['modal-char', 'modal-kart', 'modal-track', 'modal-help', 'modal-student'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+        };
+<!-- ... existing code ... -->
+        // Keyboard Listeners (Supports 1P and 2P Split-Screen Simultaneously)
+        window.addEventListener('keydown', (e) => {
+            const k = e.key.toLowerCase();
+            if (state.twoPlayerMode) {
+                // Player 1: WASD + Space + E
+                if (k === 'w') state.keys.up = true;
+                if (k === 's') state.keys.down = true;
+                if (k === 'a') state.keys.left = true;
+                if (k === 'd') state.keys.right = true;
+                if (e.code === 'Space') { state.keys.drift = true; if (state.screen === 'RACING') e.preventDefault(); }
+                if (k === 'e') triggerPlayerItem(1);
+
+                // Player 2: Arrow Keys + Shift + Enter
+                if (e.key === 'ArrowUp') state.keysP2.up = true;
+                if (e.key === 'ArrowDown') state.keysP2.down = true;
+                if (e.key === 'ArrowLeft') state.keysP2.left = true;
+                if (e.key === 'ArrowRight') state.keysP2.right = true;
+                if (e.key === 'Shift') state.keysP2.drift = true;
+                if (e.key === 'Enter') triggerPlayerItem(2);
+            } else {
+                // Single Player: Either Arrow Keys or WASD
+                if (k === 'arrowup' || k === 'w') state.keys.up = true;
+                if (k === 'arrowdown' || k === 's') state.keys.down = true;
+                if (k === 'arrowleft' || k === 'a') state.keys.left = true;
+                if (k === 'arrowright' || k === 'd') state.keys.right = true;
+                if (e.code === 'Space') {
+                    state.keys.drift = true;
+                    if (state.screen === 'RACING') e.preventDefault();
+                }
+                if (e.key === 'Shift' || k === 'e') {
+                    triggerPlayerItem(1);
+                }
+            }
+            if (e.key === 'Escape' && (state.screen === 'RACING' || state.screen === 'PAUSED')) {
+                togglePause();
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const k = e.key.toLowerCase();
+            if (state.twoPlayerMode) {
+                if (k === 'w') state.keys.up = false;
+                if (k === 's') state.keys.down = false;
+                if (k === 'a') state.keys.left = false;
+                if (k === 'd') state.keys.right = false;
+                if (e.code === 'Space') state.keys.drift = false;
+
+                if (e.key === 'ArrowUp') state.keysP2.up = false;
+                if (e.key === 'ArrowDown') state.keysP2.down = false;
+                if (e.key === 'ArrowLeft') state.keysP2.left = false;
+                if (e.key === 'ArrowRight') state.keysP2.right = false;
+                if (e.key === 'Shift') state.keysP2.drift = false;
+            } else {
+                if (k === 'arrowup' || k === 'w') state.keys.up = false;
+                if (k === 'arrowdown' || k === 's') state.keys.down = false;
+                if (k === 'arrowleft' || k === 'a') state.keys.left = false;
+                if (k === 'arrowright' || k === 'd') state.keys.right = false;
+                if (e.code === 'Space') state.keys.drift = false;
+            }
+        });
+<!-- ... existing code ... -->
+        function updateRendererViewport() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            renderer.setSize(w, h);
+            if (state.twoPlayerMode && state.screen !== 'MENU') {
+                camera.aspect = (w / 2) / h;
+                cameraP2.aspect = (w / 2) / h;
+                cameraP2.updateProjectionMatrix();
+            } else {
+                camera.aspect = w / h;
+            }
+            camera.updateProjectionMatrix();
+        }
+
+        // Window Resize Handler
+        window.addEventListener('resize', updateRendererViewport);
+
+        // =========================================================================
+        // 16. MAIN ANIMATION LOOP
+        // =========================================================================
+        let lastFrameTime = performance.now();
+
+        function animate(now) {
+            requestAnimationFrame(animate);
+            const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+            lastFrameTime = now;
+
+            if (state.screen === 'COUNTDOWN') {
+                state.countdownTimer -= dt;
+                const ceilVal = Math.ceil(state.countdownTimer);
+                const cdEl = document.getElementById('hud-countdown');
+
+                if (ceilVal > 0 && ceilVal < state.lastCountdownInt) {
+                    state.lastCountdownInt = ceilVal;
+                    cdEl.textContent = ceilVal;
+                    cdEl.classList.remove('hidden', 'animate-pop');
+                    void cdEl.offsetWidth;
+                    cdEl.classList.add('animate-pop');
+                    sfx.playCountdown(false);
+                } else if (state.countdownTimer <= 0) {
+                    cdEl.textContent = 'GO!';
+                    cdEl.classList.remove('animate-pop');
+                    void cdEl.offsetWidth;
+                    cdEl.classList.add('animate-pop');
+                    sfx.playCountdown(true);
+                    sfx.startMusic(true);
+                    state.screen = 'RACING';
+                    setTimeout(() => cdEl.classList.add('hidden'), 750);
+                }
+                updateHUD();
+            } else if (state.screen === 'RACING') {
+                state.raceTime += dt;
+                updateRacers(dt);
+                updateItemsAndObstacles(dt);
+                updateParticles(dt);
+                updateHUD();
+            }
+
+            updateCamera(dt);
+
+            if (state.twoPlayerMode && state.screen !== 'MENU') {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                renderer.setScissorTest(true);
+
+                // Left Half: Pelajar 1
+                renderer.setViewport(0, 0, w / 2, h);
+                renderer.setScissor(0, 0, w / 2, h);
+                renderer.render(scene, camera);
+
+                // Right Half: Pelajar 2
+                renderer.setViewport(w / 2, 0, w / 2, h);
+                renderer.setScissor(w / 2, 0, w / 2, h);
+                renderer.render(scene, cameraP2);
+
+                renderer.setScissorTest(false);
+            } else {
+                renderer.setViewport(0, 0, window.innerWidth, window.innerHeight);
+                renderer.render(scene, camera);
+            }
+        }
+<!-- ... existing code ... -->
